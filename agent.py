@@ -53,7 +53,7 @@ TOOL_FUNCS = { #safeguard -> agent can only return functions in this tool
     "flag_for_review": flag_for_review,
 }
 
-def run_agent(question: str, verbose: bool = True) -> str:
+def run_agent(question: str, verbose: bool = True, trace=None) -> str:
     messages = [{"role": "user", "content": question}] #API has no memory -> store all messages and responses here
 
     for _ in range(MAX_STEPS):
@@ -69,6 +69,8 @@ def run_agent(question: str, verbose: bool = True) -> str:
         tool_results = []
         for block in response.content:
             if block.type == "tool_use":
+                if trace is not None:
+                        trace.append(block.name)
                 if verbose:
                     print(f"  [tool] {block.name}({block.input})")
                 func = TOOL_FUNCS.get(block.name)
