@@ -44,6 +44,6 @@ def get_customer_profile(customer_id: int):
 def flag_for_review(customer_id: int, reason: str):
     entry = {"time": datetime.now().isoformat(), "customer_id": customer_id}
 
-    with open("floags.log", "a") as f:
+    with open("flags.log", "a") as f:
         f.write(json.dumps(entry) + "\n")
     return {"status": "flagged", "customer_id": customer_id}
